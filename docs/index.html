@@ -21,6 +21,7 @@
     --accent: #5EA8A0;
     --accent-dim: #3D7A74;
     --gold: #D9A441;
+    --sub-bg: #0E1115;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html,body{height:100%;}
@@ -106,9 +107,26 @@
   }
   .macro.open > .macro-btn .macro-chev{ transform:rotate(90deg); }
   .macro-name{ flex:1; }
-  .sub-list{ display:none; padding-bottom:6px; }
+  .macro.open > .macro-btn{ background:var(--surface-hover); }
+  .sub-list{
+    display:none;
+    padding:6px 0;
+    background:var(--sub-bg);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+  }
   .macro.open > .sub-list{ display:block; }
-  .sub-list .cat-btn{ padding-left:47px; font-size:0.83rem; }
+  .sub-list .cat-btn{
+    padding-left:47px;
+    font-size:0.83rem;
+    border-left:3px solid transparent;
+  }
+  .sub-list .cat-btn:hover{ background:rgba(255,255,255,0.04); }
+  .sub-list .cat-btn.active{
+    background:rgba(94,168,160,0.14);
+    color:var(--accent);
+    border-left:3px solid var(--accent);
+  }
   .cat-btn{
     display:flex;
     justify-content:space-between;
@@ -285,7 +303,7 @@
     <h1>Bitácora</h1>
     <div id="signal">
       <span class="pulse"></span>
-      última señal: 17 Dec 2026, 21:14 UTC
+      última señal: 17 Dec 2026, 21:28 UTC
     </div>
   </div>
   <nav>
@@ -339,7 +357,7 @@
             <button class="cat-btn"
                     data-slug="cat-29" data-name="Robótica y espacio"
                     data-videocount="363" data-channelcount="92">
-              <span>Robótica y espacio<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Robótica y espacio</span>
               <span class="cat-count">92</span>
             </button>
           </li>
@@ -424,7 +442,7 @@
             <button class="cat-btn"
                     data-slug="cat-8" data-name="Fitness, ejercicio y salud física"
                     data-videocount="596" data-channelcount="153">
-              <span>Fitness, ejercicio y salud física<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Fitness, ejercicio y salud física</span>
               <span class="cat-count">153</span>
             </button>
           </li>
@@ -507,7 +525,7 @@
             <button class="cat-btn"
                     data-slug="cat-16" data-name="Meta"
                     data-videocount="16" data-channelcount="4">
-              <span>Meta<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Meta</span>
               <span class="cat-count">4</span>
             </button>
           </li>
@@ -590,7 +608,7 @@
             <button class="cat-btn"
                     data-slug="cat-23" data-name="Periodistas y creadores independientes de Colombia"
                     data-videocount="108" data-channelcount="27">
-              <span>Periodistas y creadores independientes de Colombia<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Periodistas y creadores independientes de Colombia</span>
               <span class="cat-count">27</span>
             </button>
           </li>
@@ -666,7 +684,7 @@
             <button class="cat-btn"
                     data-slug="cat-34" data-name="Universidades y academia (internacionales)"
                     data-videocount="500" data-channelcount="125">
-              <span>Universidades y academia (internacionales)<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Universidades y academia (internacionales)</span>
               <span class="cat-count">125</span>
             </button>
           </li>
@@ -677,7 +695,7 @@
       <li class="macro">
         <button class="macro-btn" aria-expanded="false">
           <span class="macro-chev">&#8250;</span>
-          <span class="macro-name">Otros<span class="new-marker" title="Hay canales con contenido nuevo en este grupo">*</span></span>
+          <span class="macro-name">Otros</span>
           <span class="cat-count">45</span>
         </button>
         <ul class="sub-list">
@@ -686,7 +704,7 @@
             <button class="cat-btn"
                     data-slug="cat-32" data-name="Sin clasificar (requiere revisión manual)"
                     data-videocount="157" data-channelcount="45">
-              <span>Sin clasificar (requiere revisión manual)<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Sin clasificar (requiere revisión manual)</span>
               <span class="cat-count">45</span>
             </button>
           </li>
