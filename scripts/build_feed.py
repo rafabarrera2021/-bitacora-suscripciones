@@ -26,6 +26,7 @@ STATE_FILE = ROOT / "data" / "last_seen.json"
 OUTPUT_HTML = ROOT / "docs" / "index.html"
 DATA_DIR = ROOT / "docs" / "data"
 TEMPLATE_DIR = ROOT / "templates"
+MACRO_FILE = ROOT / "data" / "macrocategorias.json"
 
 MAX_WORKERS = 20          # descargas concurrentes
 TIMEOUT_SECONDS = 10      # por feed individual
@@ -114,6 +115,57 @@ def load_previous_state() -> dict[str, list[str]]:
 def save_state(state: dict[str, list[str]]) -> None:
     STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
+
+
+def build_macro_meta(category_meta: list[dict]) -> list[dict]:
+    """Agrupa las categorías en macrocategorías según data/macrocategorias.json.
+
+    - Una categoría que no aparezca en el archivo cae en la macrocategoría "Otros",
+      así nunca desaparece del panel por un descuido al mapear.
+    - Un nombre del archivo que ya no exista en el CSV se ignora con una advertencia.
+    - Macrocategorías en orden alfabético ("Otros" siempre al final); subcategorías también.
+    """
+    mapping: dict[str, list[str]] = {}
+    if MACRO_FILE.exists():
+        try:
+            mapping = json.loads(MACRO_FILE.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            print(f"[WARN] No se pudo leer {MACRO_FILE.name}: {exc}. Se usará una sola macrocategoría.")
+    else:
+        print(f"[WARN] No existe {MACRO_FILE.name}; todas las categorías irán en 'Otros'.")
+
+    by_name = {c["name"]: c for c in category_meta}
+    groups: dict[str, list[dict]] = {}
+    used: set[str] = set()
+    for macro_name, cat_names in mapping.items():
+        for cat_name in cat_names:
+            if cat_name not in by_name:
+                print(f"[WARN] '{cat_name}' está en {MACRO_FILE.name} pero no existe en el CSV.")
+                continue
+            if cat_name in used:
+                print(f"[WARN] '{cat_name}' aparece en más de una macrocategoría; se conserva la primera.")
+                continue
+            used.add(cat_name)
+            groups.setdefault(macro_name, []).append(by_name[cat_name])
+
+    for c in category_meta:
+        if c["name"] not in used:
+            print(f"[WARN] '{c['name']}' no está mapeada a ninguna macrocategoría -> 'Otros'.")
+            groups.setdefault("Otros", []).append(c)
+
+    macros = []
+    for macro_name, children in groups.items():
+        children = sorted(children, key=lambda c: c["name"].lower())
+        macros.append(
+            {
+                "name": macro_name,
+                "categories": children,
+                "channel_count": sum(c["channel_count"] for c in children),
+                "has_new": any(c["has_new"] for c in children),
+            }
+        )
+    macros.sort(key=lambda m: (m["name"] == "Otros", m["name"].lower()))
+    return macros
 
 
 def main() -> None:
@@ -237,14 +289,17 @@ def main() -> None:
                 "slug": slug,
                 "video_count": len(categories[cat]),
                 "channel_count": len(chans),
+                "has_new": any(c["id"] in channels_with_new_material for c in chans),
             }
         )
+
+    macro_meta = build_macro_meta(category_meta)
 
     env = Environment(loader=FileSystemLoader(str(TEMPLATE_DIR)), autoescape=True)
     template = env.get_template("index.html.j2")
 
     html = template.render(
-        category_meta=category_meta,
+        macro_meta=macro_meta,
         first_run=first_run,
         total_videos=len(all_videos),
         total_channels=total,

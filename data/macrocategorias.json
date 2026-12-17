@@ -1,0 +1,53 @@
+{
+  "Ciencia y tecnología": [
+    "Inteligencia artificial / ML / Data Science",
+    "Programación y desarrollo de software",
+    "Física, matemáticas y ciencia fundamental",
+    "Robótica y espacio",
+    "Automóviles, mecánica e ingeniería aplicada"
+  ],
+  "Cultura y entretenimiento": [
+    "Historia, documentales y cultura",
+    "Música",
+    "YouTuber / Entretenimiento personal",
+    "Podcasts, entrevistas y opinión"
+  ],
+  "Economía y vida personal": [
+    "Economía, finanzas y negocios",
+    "Salud, medicina y anatomía",
+    "Fitness, ejercicio y salud física",
+    "Deportes y actividad física competitiva"
+  ],
+  "Empresas tecnológicas": [
+    "Google",
+    "Microsoft",
+    "IBM",
+    "AWS",
+    "Nvidia",
+    "Salesforce",
+    "Meta",
+    "Empresas de computación cuántica",
+    "Infraestructura cloud / software empresarial",
+    "Empresas de hardware / tecnología de consumo"
+  ],
+  "Medios y noticias": [
+    "Noticias y medios (internacionales)",
+    "Noticias locales EE.UU.",
+    "Medios establecidos de Colombia",
+    "Periodistas y creadores independientes de Colombia",
+    "Periodistas y comentaristas independientes (internacional)"
+  ],
+  "Política": [
+    "Política y gobierno de Colombia",
+    "Política y gobierno de EE.UU."
+  ],
+  "Universidades y academia": [
+    "Universidades y academia (Colombia)",
+    "Universidades y academia (internacionales)",
+    "Académicos y creadores independientes",
+    "Plataformas de educación online"
+  ],
+  "Otros": [
+    "Sin clasificar (requiere revisión manual)"
+  ]
+}

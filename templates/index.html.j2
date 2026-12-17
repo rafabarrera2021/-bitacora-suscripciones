@@ -78,6 +78,37 @@
     100%{box-shadow:0 0 0 0 rgba(94,168,160,0);}
   }
   nav ul{list-style:none;}
+  .macro-btn{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    text-align:left;
+    padding:11px 24px;
+    background:none;
+    border:none;
+    border-left:3px solid transparent;
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:0.9rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:background 0.12s;
+  }
+  .macro-btn:hover{ background:var(--surface-hover); }
+  .macro.has-active > .macro-btn{ border-left-color:var(--accent-dim); }
+  .macro-chev{
+    display:inline-block;
+    width:10px;
+    color:var(--text-muted);
+    transition:transform 0.15s;
+    flex-shrink:0;
+  }
+  .macro.open > .macro-btn .macro-chev{ transform:rotate(90deg); }
+  .macro-name{ flex:1; }
+  .sub-list{ display:none; padding-bottom:6px; }
+  .macro.open > .sub-list{ display:block; }
+  .sub-list .cat-btn{ padding-left:47px; font-size:0.83rem; }
   .cat-btn{
     display:flex;
     justify-content:space-between;
@@ -258,15 +289,26 @@
     </div>
   </div>
   <nav>
-    <ul id="cat-list">
-      {% for cat in category_meta %}
-      <li>
-        <button class="cat-btn{% if loop.first %} active{% endif %}"
-                data-slug="{{ cat.slug }}" data-name="{{ cat.name }}"
-                data-videocount="{{ cat.video_count }}" data-channelcount="{{ cat.channel_count }}">
-          <span>{{ cat.name }}</span>
-          <span class="cat-count">{{ cat.channel_count }}</span>
+    <ul id="macro-list">
+      {% for macro in macro_meta %}
+      <li class="macro">
+        <button class="macro-btn" aria-expanded="false">
+          <span class="macro-chev">&#8250;</span>
+          <span class="macro-name">{{ macro.name }}{% if macro.has_new %}<span class="new-marker" title="Hay canales con contenido nuevo en este grupo">*</span>{% endif %}</span>
+          <span class="cat-count">{{ macro.channel_count }}</span>
         </button>
+        <ul class="sub-list">
+          {% for cat in macro.categories %}
+          <li>
+            <button class="cat-btn"
+                    data-slug="{{ cat.slug }}" data-name="{{ cat.name }}"
+                    data-videocount="{{ cat.video_count }}" data-channelcount="{{ cat.channel_count }}">
+              <span>{{ cat.name }}{% if cat.has_new %}<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span>{% endif %}</span>
+              <span class="cat-count">{{ cat.channel_count }}</span>
+            </button>
+          </li>
+          {% endfor %}
+        </ul>
       </li>
       {% endfor %}
     </ul>
@@ -350,11 +392,33 @@
   }
 
   const catButtons = document.querySelectorAll('.cat-btn');
+  const macroItems = document.querySelectorAll('.macro');
+
+  function setMacroOpen(macro, open) {
+    macro.classList.toggle('open', open);
+    macro.querySelector('.macro-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function selectCategory(btn) {
+    catButtons.forEach(b => b.classList.remove('active'));
+    macroItems.forEach(m => m.classList.remove('has-active'));
+    btn.classList.add('active');
+    const macro = btn.closest('.macro');
+    macro.classList.add('has-active');
+    setMacroOpen(macro, true);
+    loadCategory(btn.dataset.slug, btn.dataset.name, btn.dataset.videocount, btn.dataset.channelcount);
+  }
+
+  // Clic en una macrocategoría: solo despliega/pliega sus categorías (no carga datos).
+  macroItems.forEach(macro => {
+    macro.querySelector('.macro-btn').addEventListener('click', () => {
+      setMacroOpen(macro, !macro.classList.contains('open'));
+    });
+  });
+
   catButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      catButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      loadCategory(btn.dataset.slug, btn.dataset.name, btn.dataset.videocount, btn.dataset.channelcount);
+      selectCategory(btn);
       window.scrollTo({top:0, behavior:'instant'});
     });
   });
@@ -369,11 +433,9 @@
     });
   });
 
-  // cargar la primera categoría automáticamente al abrir la página
+  // al abrir la página: despliega la primera macrocategoría y carga su primera categoría
   const firstBtn = document.querySelector('.cat-btn');
-  if (firstBtn) {
-    loadCategory(firstBtn.dataset.slug, firstBtn.dataset.name, firstBtn.dataset.videocount, firstBtn.dataset.channelcount);
-  }
+  if (firstBtn) selectCategory(firstBtn);
 </script>
 
 </body>
