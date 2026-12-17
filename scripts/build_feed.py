@@ -11,6 +11,7 @@ contra ningún límite de la YouTube Data API.
 import csv
 import json
 import re
+import unicodedata
 import time
 import concurrent.futures
 from datetime import datetime, timezone
@@ -254,9 +255,18 @@ def main() -> None:
     for old_file in DATA_DIR.glob("cat-*.json"):
         old_file.unlink()
 
+    def _slugify(name: str) -> str:
+        base = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+        return re.sub(r"[^a-z0-9]+", "-", base.lower()).strip("-") or "cat"
+
+    used_slugs = set()
     category_meta = []  # lo que necesita el HTML/JS: nombre, id de sección, conteo, archivo de datos
     for idx, cat in enumerate(category_order, start=1):
-        slug = f"cat-{idx}"
+        # slug estable derivado del nombre: no cambia cuando se agregan categorías nuevas
+        slug = f"cat-{_slugify(cat)}"
+        while slug in used_slugs:
+            slug += "-x"
+        used_slugs.add(slug)
         chans = channels_by_category.get(cat, [])
         payload = {
             "category": cat,
@@ -300,6 +310,7 @@ def main() -> None:
 
     html = template.render(
         macro_meta=macro_meta,
+        build_id=int(time.time()),
         first_run=first_run,
         total_videos=len(all_videos),
         total_channels=total,

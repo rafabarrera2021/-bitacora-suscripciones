@@ -395,7 +395,7 @@
     document.getElementById('view-videos').innerHTML = '<p class="loading">Cargando…</p>';
     document.getElementById('view-canales').innerHTML = '<p class="loading">Cargando…</p>';
     try {
-      const resp = await fetch(`data/${slug}.json`);
+      const resp = await fetch(`data/${slug}.json?v={{ build_id }}`);
       const data = await resp.json();
       cache[slug] = data;
       renderInto(data);
