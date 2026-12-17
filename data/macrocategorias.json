@@ -4,7 +4,8 @@
     "Programación y desarrollo de software",
     "Física, matemáticas y ciencia fundamental",
     "Robótica y espacio",
-    "Automóviles, mecánica e ingeniería aplicada"
+    "Automóviles, mecánica e ingeniería aplicada",
+    "NASA"
   ],
   "Cultura y entretenimiento": [
     "Historia, documentales y cultura",
@@ -13,7 +14,8 @@
     "Podcasts, entrevistas y opinión"
   ],
   "Economía y vida personal": [
-    "Economía, finanzas y negocios",
+    "Economía, finanzas y negocios (Colombia)",
+    "Economía, finanzas y negocios (internacional)",
     "Salud, medicina y anatomía",
     "Fitness, ejercicio y salud física",
     "Deportes y actividad física competitiva"
@@ -29,7 +31,8 @@
     "Empresas de computación cuántica",
     "Infraestructura cloud / software empresarial",
     "Empresas de hardware / tecnología de consumo",
-    "Empresas de IA y software"
+    "Empresas de IA y software",
+    "Apple"
   ],
   "Medios y noticias": [
     "Noticias y medios (internacionales)",
