@@ -21,6 +21,7 @@
     --accent: #5EA8A0;
     --accent-dim: #3D7A74;
     --gold: #D9A441;
+    --sub-bg: #0E1115;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html,body{height:100%;}
@@ -106,9 +107,26 @@
   }
   .macro.open > .macro-btn .macro-chev{ transform:rotate(90deg); }
   .macro-name{ flex:1; }
-  .sub-list{ display:none; padding-bottom:6px; }
+  .macro.open > .macro-btn{ background:var(--surface-hover); }
+  .sub-list{
+    display:none;
+    padding:6px 0;
+    background:var(--sub-bg);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+  }
   .macro.open > .sub-list{ display:block; }
-  .sub-list .cat-btn{ padding-left:47px; font-size:0.83rem; }
+  .sub-list .cat-btn{
+    padding-left:47px;
+    font-size:0.83rem;
+    border-left:3px solid transparent;
+  }
+  .sub-list .cat-btn:hover{ background:rgba(255,255,255,0.04); }
+  .sub-list .cat-btn.active{
+    background:rgba(94,168,160,0.14);
+    color:var(--accent);
+    border-left:3px solid var(--accent);
+  }
   .cat-btn{
     display:flex;
     justify-content:space-between;
