@@ -303,7 +303,7 @@
     <h1>Bitácora</h1>
     <div id="signal">
       <span class="pulse"></span>
-      última señal: 18 Dec 2026, 13:47 UTC
+      última señal: 18 Dec 2026, 17:15 UTC
     </div>
   </div>
   <nav>
@@ -366,7 +366,7 @@
             <button class="cat-btn"
                     data-slug="cat-nasa" data-name="NASA"
                     data-videocount="68" data-channelcount="17">
-              <span>NASA</span>
+              <span>NASA<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">17</span>
             </button>
           </li>
@@ -404,7 +404,7 @@
             <button class="cat-btn"
                     data-slug="cat-musica" data-name="Música"
                     data-videocount="28" data-channelcount="8">
-              <span>Música<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Música</span>
               <span class="cat-count">8</span>
             </button>
           </li>
@@ -451,7 +451,7 @@
             <button class="cat-btn"
                     data-slug="cat-economia-finanzas-y-negocios-colombia" data-name="Economía, finanzas y negocios (Colombia)"
                     data-videocount="124" data-channelcount="31">
-              <span>Economía, finanzas y negocios (Colombia)<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Economía, finanzas y negocios (Colombia)</span>
               <span class="cat-count">31</span>
             </button>
           </li>
@@ -478,7 +478,7 @@
             <button class="cat-btn"
                     data-slug="cat-salud-medicina-y-anatomia" data-name="Salud, medicina y anatomía"
                     data-videocount="152" data-channelcount="39">
-              <span>Salud, medicina y anatomía</span>
+              <span>Salud, medicina y anatomía<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">39</span>
             </button>
           </li>
@@ -552,7 +552,7 @@
             <button class="cat-btn"
                     data-slug="cat-ibm" data-name="IBM"
                     data-videocount="16" data-channelcount="4">
-              <span>IBM</span>
+              <span>IBM<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">4</span>
             </button>
           </li>
@@ -570,7 +570,7 @@
             <button class="cat-btn"
                     data-slug="cat-meta" data-name="Meta"
                     data-videocount="20" data-channelcount="5">
-              <span>Meta</span>
+              <span>Meta<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">5</span>
             </button>
           </li>
@@ -579,7 +579,7 @@
             <button class="cat-btn"
                     data-slug="cat-microsoft" data-name="Microsoft"
                     data-videocount="66" data-channelcount="18">
-              <span>Microsoft</span>
+              <span>Microsoft<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">18</span>
             </button>
           </li>
@@ -588,7 +588,7 @@
             <button class="cat-btn"
                     data-slug="cat-nvidia" data-name="Nvidia"
                     data-videocount="24" data-channelcount="6">
-              <span>Nvidia</span>
+              <span>Nvidia<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">6</span>
             </button>
           </li>
@@ -597,7 +597,7 @@
             <button class="cat-btn"
                     data-slug="cat-salesforce" data-name="Salesforce"
                     data-videocount="20" data-channelcount="5">
-              <span>Salesforce</span>
+              <span>Salesforce<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">5</span>
             </button>
           </li>
@@ -691,7 +691,7 @@
             <button class="cat-btn"
                     data-slug="cat-politicos-y-figuras-politicas-de-colombia" data-name="Políticos y figuras políticas de Colombia"
                     data-videocount="88" data-channelcount="23">
-              <span>Políticos y figuras políticas de Colombia<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Políticos y figuras políticas de Colombia</span>
               <span class="cat-count">23</span>
             </button>
           </li>
@@ -729,7 +729,7 @@
             <button class="cat-btn"
                     data-slug="cat-universidades-y-academia-colombia" data-name="Universidades y academia (Colombia)"
                     data-videocount="293" data-channelcount="74">
-              <span>Universidades y academia (Colombia)</span>
+              <span>Universidades y academia (Colombia)<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">74</span>
             </button>
           </li>
@@ -830,7 +830,7 @@
     document.getElementById('view-videos').innerHTML = '<p class="loading">Cargando…</p>';
     document.getElementById('view-canales').innerHTML = '<p class="loading">Cargando…</p>';
     try {
-      const resp = await fetch(`data/${slug}.json?v=1797601676`);
+      const resp = await fetch(`data/${slug}.json?v=1797614125`);
       const data = await resp.json();
       cache[slug] = data;
       renderInto(data);
