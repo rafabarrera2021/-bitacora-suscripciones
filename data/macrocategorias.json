@@ -1,11 +1,12 @@
 {
   "Ciencia y tecnología": [
-    "Inteligencia artificial / ML / Data Science",
-    "Programación y desarrollo de software",
+    "Inteligencia artificial y aprendizaje automático",
+    "Desarrollo de software y lenguajes",
     "Física, matemáticas y ciencia fundamental",
     "Robótica y espacio",
     "Automóviles, mecánica e ingeniería aplicada",
-    "NASA"
+    "NASA",
+    "Ciencia de datos y analítica"
   ],
   "Cultura y entretenimiento": [
     "Historia, documentales y cultura",
