@@ -303,7 +303,7 @@
     <h1>Bitácora</h1>
     <div id="signal">
       <span class="pulse"></span>
-      última señal: 18 Dec 2026, 23:17 UTC
+      última señal: 19 Dec 2026, 03:31 UTC
     </div>
   </div>
   <nav>
@@ -321,7 +321,7 @@
             <button class="cat-btn"
                     data-slug="cat-automoviles-mecanica-e-ingenieria-aplicada" data-name="Automóviles, mecánica e ingeniería aplicada"
                     data-videocount="92" data-channelcount="24">
-              <span>Automóviles, mecánica e ingeniería aplicada</span>
+              <span>Automóviles, mecánica e ingeniería aplicada<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">24</span>
             </button>
           </li>
@@ -348,7 +348,7 @@
             <button class="cat-btn"
                     data-slug="cat-fisica-matematicas-y-ciencia-fundamental" data-name="Física, matemáticas y ciencia fundamental"
                     data-videocount="382" data-channelcount="97">
-              <span>Física, matemáticas y ciencia fundamental<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Física, matemáticas y ciencia fundamental</span>
               <span class="cat-count">97</span>
             </button>
           </li>
@@ -366,7 +366,7 @@
             <button class="cat-btn"
                     data-slug="cat-nasa" data-name="NASA"
                     data-videocount="68" data-channelcount="17">
-              <span>NASA<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>NASA</span>
               <span class="cat-count">17</span>
             </button>
           </li>
@@ -570,7 +570,7 @@
             <button class="cat-btn"
                     data-slug="cat-meta" data-name="Meta"
                     data-videocount="20" data-channelcount="5">
-              <span>Meta<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Meta</span>
               <span class="cat-count">5</span>
             </button>
           </li>
@@ -579,7 +579,7 @@
             <button class="cat-btn"
                     data-slug="cat-microsoft" data-name="Microsoft"
                     data-videocount="66" data-channelcount="18">
-              <span>Microsoft<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Microsoft</span>
               <span class="cat-count">18</span>
             </button>
           </li>
@@ -644,7 +644,7 @@
             <button class="cat-btn"
                     data-slug="cat-periodistas-y-comentaristas-independientes-internacional" data-name="Periodistas y comentaristas independientes (internacional)"
                     data-videocount="36" data-channelcount="10">
-              <span>Periodistas y comentaristas independientes (internacional)<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Periodistas y comentaristas independientes (internacional)</span>
               <span class="cat-count">10</span>
             </button>
           </li>
@@ -711,7 +711,7 @@
             <button class="cat-btn"
                     data-slug="cat-academicos-y-creadores-independientes" data-name="Académicos y creadores independientes"
                     data-videocount="156" data-channelcount="39">
-              <span>Académicos y creadores independientes<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Académicos y creadores independientes</span>
               <span class="cat-count">39</span>
             </button>
           </li>
@@ -830,7 +830,7 @@
     document.getElementById('view-videos').innerHTML = '<p class="loading">Cargando…</p>';
     document.getElementById('view-canales').innerHTML = '<p class="loading">Cargando…</p>';
     try {
-      const resp = await fetch(`data/${slug}.json?v=1797635830`);
+      const resp = await fetch(`data/${slug}.json?v=1797651091`);
       const data = await resp.json();
       cache[slug] = data;
       renderInto(data);
