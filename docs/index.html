@@ -303,7 +303,7 @@
     <h1>Bitácora</h1>
     <div id="signal">
       <span class="pulse"></span>
-      última señal: 19 Dec 2026, 22:43 UTC
+      última señal: 20 Dec 2026, 03:14 UTC
     </div>
   </div>
   <nav>
@@ -321,7 +321,7 @@
             <button class="cat-btn"
                     data-slug="cat-automoviles-mecanica-e-ingenieria-aplicada" data-name="Automóviles, mecánica e ingeniería aplicada"
                     data-videocount="92" data-channelcount="24">
-              <span>Automóviles, mecánica e ingeniería aplicada<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Automóviles, mecánica e ingeniería aplicada</span>
               <span class="cat-count">24</span>
             </button>
           </li>
@@ -375,7 +375,7 @@
             <button class="cat-btn"
                     data-slug="cat-robotica-y-espacio" data-name="Robótica y espacio"
                     data-videocount="295" data-channelcount="75">
-              <span>Robótica y espacio<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Robótica y espacio</span>
               <span class="cat-count">75</span>
             </button>
           </li>
@@ -478,7 +478,7 @@
             <button class="cat-btn"
                     data-slug="cat-salud-medicina-y-anatomia" data-name="Salud, medicina y anatomía"
                     data-videocount="152" data-channelcount="39">
-              <span>Salud, medicina y anatomía</span>
+              <span>Salud, medicina y anatomía<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">39</span>
             </button>
           </li>
@@ -570,7 +570,7 @@
             <button class="cat-btn"
                     data-slug="cat-meta" data-name="Meta"
                     data-videocount="20" data-channelcount="5">
-              <span>Meta<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Meta</span>
               <span class="cat-count">5</span>
             </button>
           </li>
@@ -588,7 +588,7 @@
             <button class="cat-btn"
                     data-slug="cat-nvidia" data-name="Nvidia"
                     data-videocount="24" data-channelcount="6">
-              <span>Nvidia</span>
+              <span>Nvidia<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">6</span>
             </button>
           </li>
@@ -644,7 +644,7 @@
             <button class="cat-btn"
                     data-slug="cat-periodistas-y-comentaristas-independientes-internacional" data-name="Periodistas y comentaristas independientes (internacional)"
                     data-videocount="36" data-channelcount="10">
-              <span>Periodistas y comentaristas independientes (internacional)<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Periodistas y comentaristas independientes (internacional)</span>
               <span class="cat-count">10</span>
             </button>
           </li>
@@ -691,7 +691,7 @@
             <button class="cat-btn"
                     data-slug="cat-politicos-y-figuras-politicas-de-colombia" data-name="Políticos y figuras políticas de Colombia"
                     data-videocount="88" data-channelcount="23">
-              <span>Políticos y figuras políticas de Colombia<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Políticos y figuras políticas de Colombia</span>
               <span class="cat-count">23</span>
             </button>
           </li>
@@ -711,7 +711,7 @@
             <button class="cat-btn"
                     data-slug="cat-academicos-y-creadores-independientes" data-name="Académicos y creadores independientes"
                     data-videocount="156" data-channelcount="39">
-              <span>Académicos y creadores independientes<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Académicos y creadores independientes</span>
               <span class="cat-count">39</span>
             </button>
           </li>
@@ -729,7 +729,7 @@
             <button class="cat-btn"
                     data-slug="cat-universidades-y-academia-colombia" data-name="Universidades y academia (Colombia)"
                     data-videocount="293" data-channelcount="74">
-              <span>Universidades y academia (Colombia)<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Universidades y academia (Colombia)</span>
               <span class="cat-count">74</span>
             </button>
           </li>
@@ -830,7 +830,7 @@
     document.getElementById('view-videos').innerHTML = '<p class="loading">Cargando…</p>';
     document.getElementById('view-canales').innerHTML = '<p class="loading">Cargando…</p>';
     try {
-      const resp = await fetch(`data/${slug}.json?v=1797720190`);
+      const resp = await fetch(`data/${slug}.json?v=1797736465`);
       const data = await resp.json();
       cache[slug] = data;
       renderInto(data);
