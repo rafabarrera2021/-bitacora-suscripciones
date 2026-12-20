@@ -46,6 +46,43 @@
     top:0;
     align-self:flex-start;
   }
+
+  /* ---- buscador ---- */
+  #search-box{ position:relative; padding:0 16px 14px 16px; }
+  #search-input{
+    width:100%;
+    background:var(--bg);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:9px 32px 9px 12px;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:0.9rem;
+  }
+  #search-input::-webkit-search-cancel-button,#search-input::-webkit-search-decoration{ -webkit-appearance:none; display:none; }
+  #search-input::placeholder{ color:var(--text-muted); }
+  #search-input:focus{ outline:none; border-color:var(--accent); }
+  #search-clear{
+    position:absolute; right:24px; top:6px;
+    background:none; border:none; color:var(--text-muted);
+    font-size:1.2rem; line-height:1; padding:4px 6px; cursor:pointer; display:none;
+  }
+  #search-clear:hover{ color:var(--text); }
+  #search-results{ display:none; list-style:none; }
+  #search-results button{
+    display:block; width:100%; text-align:left;
+    background:none; border:none; color:var(--text);
+    padding:9px 24px; cursor:pointer;
+    border-bottom:1px solid var(--border);
+    font-family:inherit;
+  }
+  #search-results button:hover, #search-results button.sel{ background:var(--surface-hover); }
+  .sr-title{ display:block; font-size:0.92rem; }
+  .sr-cat{ display:block; margin-top:2px; font-size:0.74rem; color:var(--text-muted); }
+  .sr-msg{ padding:10px 24px; font-size:0.82rem; color:var(--text-muted); }
+  body.searching #macro-list{ display:none; }
+  body.searching #search-results{ display:block; }
+  .channel-list li.hit{ background:rgba(94,168,160,0.18); border-radius:6px; box-shadow:0 0 0 6px rgba(94,168,160,0.18); }
   #brand{
     padding:0 24px 20px 24px;
     border-bottom:1px solid var(--border);
@@ -304,10 +341,15 @@
     <h1>Bitácora</h1>
     <div id="signal">
       <span class="pulse"></span>
-      última señal: 20 Dec 2026, 18:20 UTC
+      última señal: 20 Dec 2026, 18:35 UTC
     </div>
   </div>
+  <div id="search-box">
+    <input id="search-input" type="search" placeholder="Buscar canal…" autocomplete="off" spellcheck="false" aria-label="Buscar canal por nombre">
+    <button id="search-clear" type="button" aria-label="Borrar búsqueda">&times;</button>
+  </div>
   <nav>
+    <ul id="search-results"></ul>
     <ul id="macro-list">
       
       <li class="macro">
@@ -331,7 +373,7 @@
             <button class="cat-btn"
                     data-slug="cat-automoviles-mecanica-e-ingenieria-aplicada" data-name="Automóviles, mecánica e ingeniería aplicada"
                     data-videocount="92" data-channelcount="24">
-              <span>Automóviles, mecánica e ingeniería aplicada</span>
+              <span>Automóviles, mecánica e ingeniería aplicada<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">24</span>
             </button>
           </li>
@@ -349,7 +391,7 @@
             <button class="cat-btn"
                     data-slug="cat-desarrollo-de-software-y-lenguajes" data-name="Desarrollo de software y lenguajes"
                     data-videocount="389" data-channelcount="99">
-              <span>Desarrollo de software y lenguajes<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Desarrollo de software y lenguajes</span>
               <span class="cat-count">99</span>
             </button>
           </li>
@@ -396,7 +438,7 @@
       <li class="macro">
         <button class="macro-btn" aria-expanded="false">
           <span class="macro-chev">&#8250;</span>
-          <span class="macro-name">Cultura y entretenimiento</span>
+          <span class="macro-name">Cultura y entretenimiento<span class="new-marker" title="Hay canales con contenido nuevo en este grupo">*</span></span>
           <span class="cat-count">194</span>
         </button>
         <ul class="sub-list">
@@ -423,7 +465,7 @@
             <button class="cat-btn"
                     data-slug="cat-podcasts-entrevistas-y-opinion" data-name="Podcasts, entrevistas y opinión"
                     data-videocount="144" data-channelcount="36">
-              <span>Podcasts, entrevistas y opinión</span>
+              <span>Podcasts, entrevistas y opinión<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">36</span>
             </button>
           </li>
@@ -443,7 +485,7 @@
       <li class="macro">
         <button class="macro-btn" aria-expanded="false">
           <span class="macro-chev">&#8250;</span>
-          <span class="macro-name">Economía y vida personal</span>
+          <span class="macro-name">Economía y vida personal<span class="new-marker" title="Hay canales con contenido nuevo en este grupo">*</span></span>
           <span class="cat-count">297</span>
         </button>
         <ul class="sub-list">
@@ -452,7 +494,7 @@
             <button class="cat-btn"
                     data-slug="cat-deportes-y-actividad-fisica-competitiva" data-name="Deportes y actividad física competitiva"
                     data-videocount="40" data-channelcount="10">
-              <span>Deportes y actividad física competitiva</span>
+              <span>Deportes y actividad física competitiva<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">10</span>
             </button>
           </li>
@@ -499,7 +541,7 @@
       <li class="macro">
         <button class="macro-btn" aria-expanded="false">
           <span class="macro-chev">&#8250;</span>
-          <span class="macro-name">Empresas tecnológicas</span>
+          <span class="macro-name">Empresas tecnológicas<span class="new-marker" title="Hay canales con contenido nuevo en este grupo">*</span></span>
           <span class="cat-count">277</span>
         </button>
         <ul class="sub-list">
@@ -589,7 +631,7 @@
             <button class="cat-btn"
                     data-slug="cat-infraestructura-cloud-software-empresarial" data-name="Infraestructura cloud / software empresarial"
                     data-videocount="144" data-channelcount="36">
-              <span>Infraestructura cloud / software empresarial</span>
+              <span>Infraestructura cloud / software empresarial<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">36</span>
             </button>
           </li>
@@ -654,7 +696,7 @@
             <button class="cat-btn"
                     data-slug="cat-noticias-locales-ee-uu" data-name="Noticias locales EE.UU."
                     data-videocount="120" data-channelcount="30">
-              <span>Noticias locales EE.UU.</span>
+              <span>Noticias locales EE.UU.<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">30</span>
             </button>
           </li>
@@ -681,7 +723,7 @@
             <button class="cat-btn"
                     data-slug="cat-periodistas-y-creadores-independientes-de-colombia" data-name="Periodistas y creadores independientes de Colombia"
                     data-videocount="116" data-channelcount="29">
-              <span>Periodistas y creadores independientes de Colombia</span>
+              <span>Periodistas y creadores independientes de Colombia<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">29</span>
             </button>
           </li>
@@ -844,7 +886,7 @@
   function renderChannels(channels) {
     if (!channels.length) return '<p class="empty">No hay canales asignados a esta categoría.</p>';
     const items = channels.map(c => `
-      <li>
+      <li data-id="${c.id}">
         <span class="channel-item">
           ${c.logo
             ? `<img class="channel-logo" src="${c.logo}" alt="" loading="lazy">`
@@ -867,7 +909,7 @@
     document.getElementById('view-videos').innerHTML = '<p class="loading">Cargando…</p>';
     document.getElementById('view-canales').innerHTML = '<p class="loading">Cargando…</p>';
     try {
-      const resp = await fetch(`data/${slug}.json?v=1797790801`);
+      const resp = await fetch(`data/${slug}.json?v=1797791715`);
       const data = await resp.json();
       cache[slug] = data;
       renderInto(data);
@@ -896,7 +938,7 @@
     const macro = btn.closest('.macro');
     macro.classList.add('has-active');
     setMacroOpen(macro, true);
-    loadCategory(btn.dataset.slug, btn.dataset.name, btn.dataset.videocount, btn.dataset.channelcount);
+    return loadCategory(btn.dataset.slug, btn.dataset.name, btn.dataset.videocount, btn.dataset.channelcount);
   }
 
   // Clic en una macrocategoría: solo despliega/pliega sus categorías (no carga datos).
@@ -921,6 +963,163 @@
       btn.classList.add('active');
       document.getElementById(`view-${btn.dataset.view}`).classList.add('active');
     });
+  });
+
+
+  // ---------- buscador (corre en el navegador; tolera mayúsculas, tildes y errores de tipeo) ----------
+  const searchInput = document.getElementById('search-input');
+  const searchClear = document.getElementById('search-clear');
+  const searchResults = document.getElementById('search-results');
+  let searchIndex = null, searchLoading = null, searchSel = -1;
+
+  function norm(s) {
+    return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9\u00c0-\uffff]+/g, ' ').trim();
+  }
+
+  // Distancia mínima de edición entre q y cualquier subcadena de t (algoritmo de Sellers).
+  function approxDist(q, t, maxErr) {
+    const m = q.length;
+    let prev = new Array(m + 1);
+    for (let i = 0; i <= m; i++) prev[i] = i;
+    let best = prev[m];
+    for (let j = 1; j <= t.length; j++) {
+      const cur = new Array(m + 1);
+      cur[0] = 0;
+      const tc = t.charCodeAt(j - 1);
+      for (let i = 1; i <= m; i++) {
+        const cost = q.charCodeAt(i - 1) === tc ? 0 : 1;
+        cur[i] = Math.min(prev[i - 1] + cost, prev[i] + 1, cur[i - 1] + 1);
+      }
+      if (cur[m] < best) best = cur[m];
+      prev = cur;
+    }
+    return best <= maxErr ? best : -1;
+  }
+
+  function tokenScore(q, name, compact) {
+    // 0 = coincidencia exacta como subcadena; >0 = con errores; -1 = no coincide
+    if (name.includes(q) || compact.includes(q)) return name.startsWith(q) ? -0.5 : 0;
+    const maxErr = q.length <= 3 ? 0 : (q.length <= 5 ? 1 : 2);
+    if (!maxErr) return -1;
+    let d = approxDist(q, name, maxErr);
+    const d2 = approxDist(q, compact, maxErr);
+    if (d < 0 || (d2 >= 0 && d2 < d)) d = d2;
+    return d;
+  }
+
+  function runSearch(raw) {
+    const q = norm(raw);
+    if (!q || !searchIndex) return null;
+    const tokens = q.split(' ');
+    const out = [];
+    for (const ch of searchIndex.ch) {
+      let total = 0, ok = true;
+      for (const t of tokens) {
+        const sc = tokenScore(t, ch.n, ch.k);
+        if (sc === -1 || (sc < 0 && sc !== -0.5)) { ok = false; break; }
+        total += sc;
+      }
+      if (ok) out.push({ ch, score: total });
+    }
+    out.sort((a, b) => a.score - b.score || a.ch.n.length - b.ch.n.length);
+    return out;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function renderResults(found) {
+    searchSel = -1;
+    if (found === null) { searchResults.innerHTML = ''; return; }
+    if (!found.length) { searchResults.innerHTML = '<li class="sr-msg">Sin coincidencias.</li>'; return; }
+    const LIMIT = 30;
+    const shown = found.slice(0, LIMIT);
+    searchResults.innerHTML = shown.map((r, i) => {
+      const cat = searchIndex.c[r.ch.cat];
+      return `<li><button type="button" data-i="${i}">
+        <span class="sr-title">${escapeHtml(r.ch.title)}</span>
+        <span class="sr-cat">${escapeHtml(cat.macro)} › ${escapeHtml(cat.name)}</span></button></li>`;
+    }).join('') + (found.length > LIMIT ? `<li class="sr-msg">Mostrando ${LIMIT} de ${found.length}. Escribe más para afinar.</li>` : '');
+    searchResults._found = shown;
+  }
+
+  async function ensureIndex() {
+    if (searchIndex) return;
+    if (!searchLoading) {
+      searchLoading = fetch('data/search-index.json?v=1797791715').then(r => r.json()).then(d => {
+        searchIndex = {
+          c: d.c.map(x => ({slug: x[0], name: x[1], macro: x[2]})),
+          ch: d.ch.map(x => {
+            const n = norm(x[0]);
+            return {title: x[0], cat: x[1], id: x[2], n, k: n.replace(/ /g, '')};
+          }),
+        };
+      });
+    }
+    await searchLoading;
+  }
+
+  async function onSearchInput() {
+    const val = searchInput.value;
+    searchClear.style.display = val ? 'block' : 'none';
+    document.body.classList.toggle('searching', !!val.trim());
+    if (!val.trim()) { searchResults.innerHTML = ''; return; }
+    if (!searchIndex) {
+      searchResults.innerHTML = '<li class="sr-msg">Cargando índice…</li>';
+      try { await ensureIndex(); } catch (e) { searchResults.innerHTML = '<li class="sr-msg">No se pudo cargar el buscador.</li>'; return; }
+    }
+    if (searchInput.value !== val) return; // llegó una tecla más nueva
+    renderResults(runSearch(val));
+  }
+
+  async function goToResult(r) {
+    const cat = searchIndex.c[r.ch.cat];
+    const btn = document.querySelector(`.cat-btn[data-slug="${cat.slug}"]`);
+    if (!btn) return;
+    clearSearch();
+    await selectCategory(btn);
+    btn.scrollIntoView({block: 'nearest'});
+    document.querySelector('.subtab-btn[data-view="canales"]').click();
+    const li = document.querySelector(`#view-canales li[data-id="${r.ch.id}"]`);
+    if (li) {
+      li.classList.add('hit');
+      li.scrollIntoView({block: 'center', behavior: 'instant'});
+      setTimeout(() => li.classList.remove('hit'), 3500);
+    }
+  }
+
+  function clearSearch() {
+    searchInput.value = '';
+    searchClear.style.display = 'none';
+    document.body.classList.remove('searching');
+    searchResults.innerHTML = '';
+    searchSel = -1;
+  }
+
+  function moveSel(delta) {
+    const btns = searchResults.querySelectorAll('button');
+    if (!btns.length) return;
+    searchSel = (searchSel + delta + btns.length) % btns.length;
+    btns.forEach((b, i) => b.classList.toggle('sel', i === searchSel));
+    btns[searchSel].scrollIntoView({block: 'nearest'});
+  }
+
+  searchInput.addEventListener('focus', () => { ensureIndex().catch(() => {}); });
+  searchInput.addEventListener('input', onSearchInput);
+  searchInput.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { clearSearch(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); moveSel(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); moveSel(-1); }
+    else if (e.key === 'Enter') {
+      const found = searchResults._found;
+      if (found && found.length) goToResult(found[searchSel >= 0 ? searchSel : 0]);
+    }
+  });
+  searchClear.addEventListener('click', () => { clearSearch(); searchInput.focus(); });
+  searchResults.addEventListener('click', e => {
+    const b = e.target.closest('button[data-i]');
+    if (b && searchResults._found) goToResult(searchResults._found[+b.dataset.i]);
   });
 
   // al abrir la página: despliega la primera macrocategoría y carga su primera categoría
