@@ -282,6 +282,7 @@ def main() -> None:
             ],
             "channels": [
                 {
+                    "id": c["id"],
                     "title": c["title"],
                     "url": c["url"],
                     "logo": c["logo"],
@@ -304,6 +305,21 @@ def main() -> None:
         )
 
     macro_meta = build_macro_meta(category_meta)
+
+    # Índice del buscador: se descarga solo cuando la persona usa el buscador por primera vez.
+    macro_of = {cat["slug"]: m["name"] for m in macro_meta for cat in m["categories"]}
+    cat_idx = {c["slug"]: i for i, c in enumerate(category_meta)}
+    search_index = {
+        "c": [[c["slug"], c["name"], macro_of.get(c["slug"], "")] for c in category_meta],
+        "ch": [
+            [ch["title"], cat_idx[slug], ch["id"]]
+            for slug, cat in ((c["slug"], c["name"]) for c in category_meta)
+            for ch in channels_by_category.get(cat, [])
+        ],
+    }
+    (DATA_DIR / "search-index.json").write_text(
+        json.dumps(search_index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
 
     env = Environment(loader=FileSystemLoader(str(TEMPLATE_DIR)), autoescape=True)
     template = env.get_template("index.html.j2")
