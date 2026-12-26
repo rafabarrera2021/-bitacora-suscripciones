@@ -341,7 +341,7 @@
     <h1>Bitácora</h1>
     <div id="signal">
       <span class="pulse"></span>
-      última señal: 26 Dec 2026, 19:52 UTC
+      última señal: 26 Dec 2026, 23:18 UTC
     </div>
   </div>
   <div id="search-box">
@@ -364,7 +364,7 @@
             <button class="cat-btn"
                     data-slug="cat-agencias-espaciales" data-name="Agencias espaciales"
                     data-videocount="24" data-channelcount="6">
-              <span>Agencias espaciales</span>
+              <span>Agencias espaciales<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">6</span>
             </button>
           </li>
@@ -373,7 +373,7 @@
             <button class="cat-btn"
                     data-slug="cat-automoviles-mecanica-e-ingenieria-aplicada" data-name="Automóviles, mecánica e ingeniería aplicada"
                     data-videocount="92" data-channelcount="24">
-              <span>Automóviles, mecánica e ingeniería aplicada<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Automóviles, mecánica e ingeniería aplicada</span>
               <span class="cat-count">24</span>
             </button>
           </li>
@@ -427,7 +427,7 @@
             <button class="cat-btn"
                     data-slug="cat-nasa" data-name="NASA"
                     data-videocount="72" data-channelcount="18">
-              <span>NASA<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>NASA</span>
               <span class="cat-count">18</span>
             </button>
           </li>
@@ -539,7 +539,7 @@
             <button class="cat-btn"
                     data-slug="cat-salud-medicina-y-anatomia" data-name="Salud, medicina y anatomía"
                     data-videocount="112" data-channelcount="29">
-              <span>Salud, medicina y anatomía<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Salud, medicina y anatomía</span>
               <span class="cat-count">29</span>
             </button>
           </li>
@@ -658,7 +658,7 @@
             <button class="cat-btn"
                     data-slug="cat-meta" data-name="Meta"
                     data-videocount="20" data-channelcount="5">
-              <span>Meta<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Meta</span>
               <span class="cat-count">5</span>
             </button>
           </li>
@@ -667,7 +667,7 @@
             <button class="cat-btn"
                     data-slug="cat-microsoft" data-name="Microsoft"
                     data-videocount="66" data-channelcount="18">
-              <span>Microsoft<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Microsoft</span>
               <span class="cat-count">18</span>
             </button>
           </li>
@@ -927,7 +927,7 @@
     document.getElementById('view-videos').innerHTML = '<p class="loading">Cargando…</p>';
     document.getElementById('view-canales').innerHTML = '<p class="loading">Cargando…</p>';
     try {
-      const resp = await fetch(`data/${slug}.json?v=1798314776`);
+      const resp = await fetch(`data/${slug}.json?v=1798327120`);
       const data = await resp.json();
       cache[slug] = data;
       renderInto(data);
@@ -1065,7 +1065,7 @@
   async function ensureIndex() {
     if (searchIndex) return;
     if (!searchLoading) {
-      searchLoading = fetch('data/search-index.json?v=1798314776').then(r => r.json()).then(d => {
+      searchLoading = fetch('data/search-index.json?v=1798327120').then(r => r.json()).then(d => {
         searchIndex = {
           c: d.c.map(x => ({slug: x[0], name: x[1], macro: x[2]})),
           ch: d.ch.map(x => {
