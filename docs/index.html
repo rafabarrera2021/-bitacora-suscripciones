@@ -341,7 +341,7 @@
     <h1>Bitácora</h1>
     <div id="signal">
       <span class="pulse"></span>
-      última señal: 31 Dec 2026, 00:49 UTC
+      última señal: 31 Dec 2026, 11:50 UTC
     </div>
   </div>
   <div id="search-box">
@@ -373,7 +373,7 @@
             <button class="cat-btn"
                     data-slug="cat-automoviles-mecanica-e-ingenieria-aplicada" data-name="Automóviles, mecánica e ingeniería aplicada"
                     data-videocount="92" data-channelcount="24">
-              <span>Automóviles, mecánica e ingeniería aplicada</span>
+              <span>Automóviles, mecánica e ingeniería aplicada<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">24</span>
             </button>
           </li>
@@ -382,7 +382,7 @@
             <button class="cat-btn"
                     data-slug="cat-biotecnologia-y-neurotecnologia" data-name="Biotecnología y neurotecnología"
                     data-videocount="32" data-channelcount="8">
-              <span>Biotecnología y neurotecnología<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Biotecnología y neurotecnología</span>
               <span class="cat-count">8</span>
             </button>
           </li>
@@ -436,7 +436,7 @@
             <button class="cat-btn"
                     data-slug="cat-robotica-y-espacio" data-name="Robótica y espacio"
                     data-videocount="144" data-channelcount="36">
-              <span>Robótica y espacio<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Robótica y espacio</span>
               <span class="cat-count">36</span>
             </button>
           </li>
@@ -595,7 +595,7 @@
             <button class="cat-btn"
                     data-slug="cat-empresas-de-computacion-cuantica" data-name="Empresas de computación cuántica"
                     data-videocount="56" data-channelcount="14">
-              <span>Empresas de computación cuántica</span>
+              <span>Empresas de computación cuántica<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">14</span>
             </button>
           </li>
@@ -631,7 +631,7 @@
             <button class="cat-btn"
                     data-slug="cat-google" data-name="Google"
                     data-videocount="126" data-channelcount="34">
-              <span>Google<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Google</span>
               <span class="cat-count">34</span>
             </button>
           </li>
@@ -649,7 +649,7 @@
             <button class="cat-btn"
                     data-slug="cat-infraestructura-cloud-software-empresarial" data-name="Infraestructura cloud / software empresarial"
                     data-videocount="140" data-channelcount="35">
-              <span>Infraestructura cloud / software empresarial</span>
+              <span>Infraestructura cloud / software empresarial<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
               <span class="cat-count">35</span>
             </button>
           </li>
@@ -826,7 +826,7 @@
             <button class="cat-btn"
                     data-slug="cat-universidades-y-academia-colombia" data-name="Universidades y academia (Colombia)"
                     data-videocount="293" data-channelcount="74">
-              <span>Universidades y academia (Colombia)<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Universidades y academia (Colombia)</span>
               <span class="cat-count">74</span>
             </button>
           </li>
@@ -835,7 +835,7 @@
             <button class="cat-btn"
                     data-slug="cat-universidades-y-academia-internacionales" data-name="Universidades y academia (internacionales)"
                     data-videocount="612" data-channelcount="153">
-              <span>Universidades y academia (internacionales)<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Universidades y academia (internacionales)</span>
               <span class="cat-count">153</span>
             </button>
           </li>
@@ -846,7 +846,7 @@
       <li class="macro">
         <button class="macro-btn" aria-expanded="false">
           <span class="macro-chev">&#8250;</span>
-          <span class="macro-name">Otros<span class="new-marker" title="Hay canales con contenido nuevo en este grupo">*</span></span>
+          <span class="macro-name">Otros</span>
           <span class="cat-count">41</span>
         </button>
         <ul class="sub-list">
@@ -855,7 +855,7 @@
             <button class="cat-btn"
                     data-slug="cat-sin-clasificar-requiere-revision-manual" data-name="Sin clasificar (requiere revisión manual)"
                     data-videocount="141" data-channelcount="41">
-              <span>Sin clasificar (requiere revisión manual)<span class="new-marker" title="Hay canales con contenido nuevo en esta categoría">*</span></span>
+              <span>Sin clasificar (requiere revisión manual)</span>
               <span class="cat-count">41</span>
             </button>
           </li>
@@ -927,7 +927,7 @@
     document.getElementById('view-videos').innerHTML = '<p class="loading">Cargando…</p>';
     document.getElementById('view-canales').innerHTML = '<p class="loading">Cargando…</p>';
     try {
-      const resp = await fetch(`data/${slug}.json?v=1798678160`);
+      const resp = await fetch(`data/${slug}.json?v=1798717856`);
       const data = await resp.json();
       cache[slug] = data;
       renderInto(data);
@@ -1065,7 +1065,7 @@
   async function ensureIndex() {
     if (searchIndex) return;
     if (!searchLoading) {
-      searchLoading = fetch('data/search-index.json?v=1798678160').then(r => r.json()).then(d => {
+      searchLoading = fetch('data/search-index.json?v=1798717856').then(r => r.json()).then(d => {
         searchIndex = {
           c: d.c.map(x => ({slug: x[0], name: x[1], macro: x[2]})),
           ch: d.ch.map(x => {
